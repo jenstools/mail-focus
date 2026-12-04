@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Mock split view</title>
+<style>
+  body { margin: 0; font: 14px sans-serif; }
+  #nav { position: fixed; left: 0; top: 0; width: 60px; bottom: 0; background: #eef; }
+  #main { margin-left: 60px; height: 600px; }
+  .flex #split { display: flex; height: 100%; }
+  .float #split > div { float: left; height: 100%; }
+  .abs #split { position: relative; height: 100%; }
+  .abs #split > div { position: absolute; top: 0; bottom: 0; }
+  /* Like Gmail: a layer over the whole toolbar that swallows clicks on anything not raised above it. */
+  [gh="mtb"] { position: relative; z-index: 3; }
+  [gh="mtb"]::before { content: ""; position: absolute; inset: 0; }
+  [gh="mtb"] [role="button"]:not(#mail-focus-button) { position: relative; z-index: 0; }
+  #drag { width: 6px; background: #ccc; }
+  tr.zA td { padding: 12px; border-bottom: 1px solid #ddd; }
+</style></head>
+<body>
+<div id="nav"></div>
+<div gh="mtb" style="margin-left:60px"><div><div id="tbrow" style="display:flex"><div><div role="button" id="archive">A</div></div></div></div></div>
+<div id="main" role="main"><div id="split">
+  <div id="listpane" style="width: 400px"><div><table role="grid"><tbody>
+    <tr class="zA" role="row"><td>First conversation</td></tr>
+    <tr class="zA" role="row"><td>Second conversation</td></tr>
+  </tbody></table></div></div>
+  <div id="drag"></div>
+  <div id="readerpane" style="width: 500px"><div id="mail"></div></div>
+</div></div>
+<script>
+  const layout = new URLSearchParams(location.search).get('layout') || 'flex';
+  document.body.className = layout;
+  if (layout === 'abs') {
+    drag.style.left = '400px';
+    readerpane.style.left = '406px';
+  }
+  window.openMail = () => { mail.innerHTML = '<h2 class="hP" data-thread-perm-id="t1">Subject</h2><p>Body</p>'; };
+  window.closeMail = () => { mail.innerHTML = '<p>No conversations selected</p>'; };
+</script>
+</body></html>

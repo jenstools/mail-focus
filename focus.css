@@ -1,0 +1,81 @@
+/* The list pane, and the drag bar between the two panes. */
+html.mail-focus-on [data-mail-focus="list"],
+html.mail-focus-on [data-mail-focus="divider"] {
+  display: none !important;
+}
+
+/* The open email takes the room the list left behind. */
+html.mail-focus-on [data-mail-focus="reader"] {
+  width: auto !important;
+  max-width: none !important;
+  flex: 1 1 auto !important;
+}
+
+html.mail-focus-on [data-mail-focus="reader"][data-mail-focus-fill] {
+  width: var(--mail-focus-width) !important;
+}
+
+html.mail-focus-on [data-mail-focus="reader"][data-mail-focus-left] {
+  left: 0 !important;
+}
+
+#mail-focus-handle {
+  position: fixed;
+  z-index: 2147483000;
+  width: 20px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid rgba(60, 64, 67, 0.25);
+  border-radius: 10px;
+  background: #fff;
+  color: #444746;
+  font: 600 16px/1 system-ui, sans-serif;
+  cursor: pointer;
+  opacity: 0.55;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3);
+  transition: opacity 0.15s, background 0.15s;
+}
+
+#mail-focus-handle:hover,
+#mail-focus-handle:focus-visible {
+  opacity: 1;
+  background: #e8f0fe;
+}
+
+#mail-focus-handle[hidden] {
+  display: none;
+}
+
+#mail-focus-button {
+  /* Gmail lays a full-size layer over its toolbar; like Gmail's own buttons,
+     this one has to sit above it or clicks never arrive. */
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0 12px;
+  border-radius: 50%;
+  color: #444746;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+#mail-focus-button:hover,
+#mail-focus-button:focus-visible {
+  box-shadow: 0 0 0 10px rgba(68, 71, 70, 0.08);
+  background: rgba(68, 71, 70, 0.08);
+}
+
+/* List hidden: the list half of the icon empties and the button turns blue. */
+#mail-focus-button[aria-pressed="true"] {
+  color: #0b57d0;
+}
+
+#mail-focus-button[aria-pressed="true"] .mail-focus-list {
+  fill: none;
+}
